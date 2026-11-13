@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react";
-import { useAuth } from "../context/AuthContext";
 import axiosInstance from "../api/axiosInstance";
+import AppLayout from "../components/AppLayout";
 
 const PlacementDashboard = () => {
-  const { user, logout } = useAuth();
-
   const [companies, setCompanies] = useState([]);
   const [announcements, setAnnouncements] = useState([]);
 
@@ -39,7 +37,8 @@ const PlacementDashboard = () => {
       setError("");
     } catch (err) {
       setError(
-        err.response?.data?.message || "Failed to load companies and announcements"
+        err.response?.data?.message ||
+          "Failed to load companies and announcements"
       );
     } finally {
       setLoading(false);
@@ -104,234 +103,344 @@ const PlacementDashboard = () => {
     }
   };
 
+  const inputClassName =
+    "w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0b2545]";
+
+  const companyFormCardClassName =
+    "rounded-lg border border-sky-100 bg-gradient-to-br from-white to-sky-50/80 p-5 shadow-sm sm:p-6";
+  const announcementFormCardClassName =
+    "rounded-lg border border-emerald-100 bg-gradient-to-br from-white to-emerald-50/70 p-5 shadow-sm sm:p-6";
+
+  const navigationItems = [
+    { label: "Companies", href: "#companies" },
+    { label: "Announcements", href: "#announcements" },
+    { label: "Mentors", href: "/manage-mentors" },
+    { label: "Recruiters", href: "/manage-recruiters" },
+    { label: "Question Bank", href: "/upload-questions" },
+    { label: "Applicants Report", href: "/applicants-report" },
+  ];
+
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-100 px-6 py-10">
-      <div className="mx-auto max-w-6xl">
-        {/* Header */}
-<div className="mb-8 flex flex-col gap-4 rounded-2xl border border-slate-800 bg-slate-900 p-6 sm:flex-row sm:items-center sm:justify-between">
-  <div>
-    <p className="text-sm uppercase tracking-widest text-sky-400">
-      Placement Cell Dashboard
-    </p>
-
-    <h1 className="mt-2 text-3xl font-semibold">
-      Welcome, {user?.name}
-    </h1>
-
-    <p className="mt-1 text-slate-400">
-      {user?.role}
-    </p>
-  </div>
-
-  <div className="flex gap-3">
-    <a
-      href="/manage-mentors"
-      className="rounded-lg border border-sky-700 px-4 py-2 text-sm text-sky-400 hover:bg-sky-950"
+    <AppLayout
+      title="Placement Cell Dashboard"
+      subtitle="Manage company opportunities, publish announcements, and access placement administration tools."
     >
-      Manage Mentors
-    </a>
+      <nav
+        aria-label="Placement cell navigation"
+        className="mb-6 flex flex-wrap gap-2 rounded-lg border border-sky-100 bg-sky-50/80 p-2 shadow-sm"
+      >
+        {navigationItems.map((item) => (
+          <a
+            key={item.label}
+            href={item.href}
+            className="rounded-md px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-white hover:text-[#0b2545] focus:outline-none focus:ring-2 focus:ring-[#0b2545]"
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
 
-    <button
-      className="rounded-lg border border-slate-700 px-4 py-2 text-sm text-slate-300 hover:bg-slate-800"
-      type="button"
-      onClick={logout}
-    >
-      Log out
-    </button>
-  </div>
-</div>
+      {error && (
+        <div
+          role="alert"
+          className="mb-6 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+        >
+          {error}
+        </div>
+      )}
 
-        {/* Error */}
-        {error && (
-          <div className="mb-6 rounded-lg border border-red-800 bg-red-950/40 p-4 text-red-300">
-            {error}
+      <section aria-label="Placement administration forms" className="grid gap-6 lg:grid-cols-2">
+        <div id="companies" className={companyFormCardClassName}>
+          <div className="mb-5 rounded-md border-b border-sky-100 bg-sky-50/70 px-4 py-3">
+            <h2 className="text-lg font-semibold text-slate-900">Add Company</h2>
+            <p className="mt-1 text-sm text-slate-500">
+              Publish a placement opportunity for eligible students.
+            </p>
           </div>
-        )}
 
-        {/* Forms */}
-        <div className="grid gap-6 lg:grid-cols-2">
-          {/* Company Form */}
-          <section className="rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-lg">
-            <h2 className="text-xl font-semibold">Add Company</h2>
-
-            <form onSubmit={handleCompanySubmit} className="mt-5 space-y-4">
+          <form onSubmit={handleCompanySubmit} className="space-y-4">
+            <div>
+              <label htmlFor="company-name" className="mb-1.5 block text-sm font-medium text-slate-700">
+                Company name
+              </label>
               <input
+                id="company-name"
                 name="name"
                 value={companyForm.name}
                 onChange={handleCompanyChange}
-                placeholder="Company Name"
+                placeholder="Enter company name"
                 required
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none focus:border-sky-500"
+                className={inputClassName}
               />
+            </div>
 
+            <div>
+              <label htmlFor="company-description" className="mb-1.5 block text-sm font-medium text-slate-700">
+                Company description
+              </label>
               <textarea
+                id="company-description"
                 name="description"
                 value={companyForm.description}
                 onChange={handleCompanyChange}
-                placeholder="Company Description"
+                placeholder="Describe the company or opportunity"
                 required
-                rows="3"
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none focus:border-sky-500"
+                rows={3}
+                className={inputClassName}
               />
+            </div>
 
-              <input
-                name="roleOffered"
-                value={companyForm.roleOffered}
-                onChange={handleCompanyChange}
-                placeholder="Role Offered"
-                required
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none focus:border-sky-500"
-              />
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="role-offered" className="mb-1.5 block text-sm font-medium text-slate-700">
+                  Role offered
+                </label>
+                <input
+                  id="role-offered"
+                  name="roleOffered"
+                  value={companyForm.roleOffered}
+                  onChange={handleCompanyChange}
+                  placeholder="e.g. Software Engineer"
+                  required
+                  className={inputClassName}
+                />
+              </div>
 
-              <input
-                name="package"
-                value={companyForm.package}
-                onChange={handleCompanyChange}
-                placeholder="Package (e.g. 7 LPA)"
-                required
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none focus:border-sky-500"
-              />
+              <div>
+                <label htmlFor="company-package" className="mb-1.5 block text-sm font-medium text-slate-700">
+                  Package
+                </label>
+                <input
+                  id="company-package"
+                  name="package"
+                  value={companyForm.package}
+                  onChange={handleCompanyChange}
+                  placeholder="e.g. 7 LPA"
+                  required
+                  className={inputClassName}
+                />
+              </div>
+            </div>
 
+            <div>
+              <label htmlFor="eligibility-criteria" className="mb-1.5 block text-sm font-medium text-slate-700">
+                Eligibility criteria
+              </label>
               <input
+                id="eligibility-criteria"
                 name="eligibilityCriteria"
                 value={companyForm.eligibilityCriteria}
                 onChange={handleCompanyChange}
-                placeholder="Eligibility Criteria"
+                placeholder="Enter eligibility requirements"
                 required
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none focus:border-sky-500"
+                className={inputClassName}
               />
+            </div>
 
+            <div>
+              <label htmlFor="application-deadline" className="mb-1.5 block text-sm font-medium text-slate-700">
+                Application deadline
+              </label>
               <input
+                id="application-deadline"
                 type="date"
                 name="applicationDeadline"
                 value={companyForm.applicationDeadline}
                 onChange={handleCompanyChange}
                 required
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none focus:border-sky-500"
+                className={inputClassName}
               />
+            </div>
 
-              <button
-                type="submit"
-                className="w-full rounded-lg bg-sky-600 px-4 py-3 font-medium hover:bg-sky-500"
-              >
-                Publish Company
-              </button>
-            </form>
-          </section>
-
-          {/* Announcement Form */}
-          <section className="rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-lg">
-            <h2 className="text-xl font-semibold">Post Announcement</h2>
-
-            <form
-              onSubmit={handleAnnouncementSubmit}
-              className="mt-5 space-y-4"
+            <button
+              type="submit"
+              className="w-full rounded-md bg-[#0b2545] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#13315c] focus:outline-none focus:ring-2 focus:ring-[#0b2545] focus:ring-offset-2"
             >
+              Publish Company
+            </button>
+          </form>
+        </div>
+
+        <div id="announcements" className={announcementFormCardClassName}>
+          <div className="mb-5 rounded-md border-b border-emerald-100 bg-emerald-50/70 px-4 py-3">
+            <h2 className="text-lg font-semibold text-slate-900">Post Announcement</h2>
+            <p className="mt-1 text-sm text-slate-500">
+              Share important placement updates with students.
+            </p>
+          </div>
+
+          <form onSubmit={handleAnnouncementSubmit} className="space-y-4">
+            <div>
+              <label htmlFor="announcement-title" className="mb-1.5 block text-sm font-medium text-slate-700">
+                Announcement title
+              </label>
               <input
+                id="announcement-title"
                 name="title"
                 value={announcementForm.title}
                 onChange={handleAnnouncementChange}
-                placeholder="Announcement Title"
+                placeholder="Enter announcement title"
                 required
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none focus:border-sky-500"
+                className={inputClassName}
               />
+            </div>
 
+            <div>
+              <label htmlFor="announcement-message" className="mb-1.5 block text-sm font-medium text-slate-700">
+                Announcement message
+              </label>
               <textarea
+                id="announcement-message"
                 name="message"
                 value={announcementForm.message}
                 onChange={handleAnnouncementChange}
-                placeholder="Announcement Message"
+                placeholder="Write the announcement details"
                 required
-                rows="5"
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none focus:border-sky-500"
+                rows={7}
+                className={inputClassName}
               />
+            </div>
 
-              <button
-                type="submit"
-                className="w-full rounded-lg bg-sky-600 px-4 py-3 font-medium hover:bg-sky-500"
-              >
-                Post Announcement
-              </button>
-            </form>
-          </section>
+            <button
+              type="submit"
+              className="w-full rounded-md bg-[#0b2545] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#13315c] focus:outline-none focus:ring-2 focus:ring-[#0b2545] focus:ring-offset-2"
+            >
+              Post Announcement
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section id="published-companies" className="mt-8">
+        <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 className="text-lg font-semibold text-slate-900">Published Companies</h2>
+            <p className="mt-1 text-sm text-slate-500">
+              Placement opportunities currently listed in the portal.
+            </p>
+          </div>
+          {!loading && (
+            <span className="text-xs text-slate-500">
+              {companies.length} {companies.length === 1 ? "company" : "companies"}
+            </span>
+          )}
         </div>
 
-        {/* Existing Companies */}
-        <section className="mt-8">
-          <h2 className="mb-4 text-2xl font-semibold">Published Companies</h2>
+        {loading ? (
+          <div className="rounded-lg border border-slate-200 bg-white p-6 text-sm text-slate-500 shadow-sm">
+            Loading published companies…
+          </div>
+        ) : companies.length === 0 ? (
+          <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+            <p className="text-sm font-medium text-slate-800">No companies published yet.</p>
+            <p className="mt-1 text-sm text-slate-500">
+              Use the Add Company form above to publish the first placement opportunity.
+            </p>
+          </div>
+        ) : (
+          <div className="grid gap-4 md:grid-cols-2">
+            {companies.map((company) => (
+              <article
+                key={company._id}
+                className="rounded-lg border border-sky-100 bg-gradient-to-br from-white to-sky-50/60 p-5 shadow-sm"
+              >
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                  <h3 className="text-base font-semibold text-slate-900">
+                    {company.name}
+                  </h3>
+                  {company.applicationDeadline && (
+                    <span className="w-fit rounded-full border border-sky-100 bg-sky-100/80 px-2.5 py-1 text-xs text-sky-800">
+                      Deadline: {new Date(company.applicationDeadline).toLocaleDateString()}
+                    </span>
+                  )}
+                </div>
 
-          {loading ? (
-            <p className="text-slate-400">Loading companies...</p>
-          ) : companies.length === 0 ? (
-            <p className="text-slate-400">No companies published yet.</p>
-          ) : (
-            <div className="grid gap-4 md:grid-cols-2">
-              {companies.map((company) => (
-                <div
-                  key={company._id}
-                  className="rounded-xl border border-slate-800 bg-slate-900 p-5 shadow"
-                >
-                  <h3 className="text-xl font-semibold">{company.name}</h3>
-
-                  <p className="mt-2 text-sky-400">
+                {company.roleOffered && (
+                  <p className="mt-2 text-sm font-medium text-[#0b2545]">
                     {company.roleOffered}
                   </p>
+                )}
 
-                  <p className="mt-2 text-slate-300">
-                    Package: {company.package}
+                {company.package && (
+                  <p className="mt-2 text-sm text-slate-700">
+                    <span className="font-medium">Package:</span> {company.package}
                   </p>
+                )}
 
-                  <p className="mt-1 text-slate-400">
-                    Deadline:{" "}
-                    {new Date(company.applicationDeadline).toLocaleDateString()}
-                  </p>
-
-                  <p className="mt-3 text-slate-400">
+                {company.description && (
+                  <p className="mt-3 text-sm leading-6 text-slate-600">
                     {company.description}
                   </p>
+                )}
 
-                  <p className="mt-3 text-sm text-slate-500">
-                    Eligibility: {company.eligibilityCriteria}
-                  </p>
-                </div>
-              ))}
-            </div>
+                {company.eligibilityCriteria && (
+                  <div className="mt-4 border-t border-slate-100 pt-3">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                      Eligibility criteria
+                    </p>
+                    <p className="mt-1 text-sm text-slate-700">
+                      {company.eligibilityCriteria}
+                    </p>
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section id="announcement-list" className="mt-8">
+        <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 className="text-lg font-semibold text-slate-900">Announcements</h2>
+            <p className="mt-1 text-sm text-slate-500">
+              Updates published by the placement cell.
+            </p>
+          </div>
+          {!loading && (
+            <span className="text-xs text-slate-500">
+              {announcements.length} {announcements.length === 1 ? "announcement" : "announcements"}
+            </span>
           )}
-        </section>
+        </div>
 
-        {/* Existing Announcements */}
-        <section className="mt-10">
-          <h2 className="mb-4 text-2xl font-semibold">Announcements</h2>
+        {loading ? (
+          <div className="rounded-lg border border-slate-200 bg-white p-6 text-sm text-slate-500 shadow-sm">
+            Loading announcements…
+          </div>
+        ) : announcements.length === 0 ? (
+          <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+            <p className="text-sm font-medium text-slate-800">No announcements yet.</p>
+            <p className="mt-1 text-sm text-slate-500">
+              Post an announcement above to share updates with portal users.
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {announcements.map((announcement) => (
+              <article
+                key={announcement._id}
+                className="rounded-lg border border-emerald-100 bg-gradient-to-br from-white to-emerald-50/60 p-5 shadow-sm"
+              >
+                <h3 className="text-base font-semibold text-slate-900">
+                  {announcement.title}
+                </h3>
 
-          {loading ? (
-            <p className="text-slate-400">Loading announcements...</p>
-          ) : announcements.length === 0 ? (
-            <p className="text-slate-400">No announcements yet.</p>
-          ) : (
-            <div className="space-y-4">
-              {announcements.map((announcement) => (
-                <div
-                  key={announcement._id}
-                  className="rounded-xl border border-slate-800 bg-slate-900 p-5 shadow"
-                >
-                  <h3 className="text-lg font-semibold">
-                    {announcement.title}
-                  </h3>
+                <p className="mt-2 whitespace-pre-line text-sm leading-6 text-slate-600">
+                  {announcement.message}
+                </p>
 
-                  <p className="mt-2 text-slate-300">
-                    {announcement.message}
+                {announcement.createdAt && (
+                  <p className="mt-3 text-xs text-slate-500">
+                    Published: {new Date(announcement.createdAt).toLocaleDateString()}
                   </p>
-
-                  <p className="mt-3 text-sm text-slate-500">
-                    {new Date(announcement.createdAt).toLocaleDateString()}
-                  </p>
-                </div>
-              ))}
-            </div>
-          )}
-        </section>
-      </div>
-    </main>
+                )}
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+    </AppLayout>
   );
 };
 

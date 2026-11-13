@@ -4,10 +4,14 @@ const multer = require("multer");
 const storage = multer.memoryStorage();
 
 const fileFilter = (req, file, cb) => {
-  if (file.mimetype === "application/pdf" || file.mimetype.startsWith("image/")) {
+  const allowedTypes = [
+    "application/pdf",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  ];
+  if (allowedTypes.includes(file.mimetype) || file.mimetype.startsWith("image/")) {
     cb(null, true);
   } else {
-    cb(new Error("Only PDF or image files are allowed"), false);
+    cb(new Error("Only PDF, DOCX, or image files are allowed"), false);
   }
 };
 

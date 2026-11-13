@@ -12,6 +12,13 @@ import MentorDashboard from "./pages/MentorDashboard";
 import ResumeBuilder from "./pages/ResumeBuilder";
 import ResumeTailor from "./pages/ResumeTailor";
 import ResumeAnalyzer from "./pages/ResumeAnalyzer";
+import MentorInterviews from "./pages/MentorInterviews";
+import StudentInterviews from "./pages/StudentInterviews";
+import UploadQuestionBank from "./pages/UploadQuestionBank";
+import AptitudePractice from "./pages/AptitudePractice";
+import ManageRecruiters from "./pages/ManageRecruiters";
+import ApplicantsReport from "./pages/ApplicantsReport";
+// ...
 
 function App() {
   return (
@@ -56,6 +63,13 @@ function App() {
 <Route path="/resume-builder" element={<ProtectedRoute><ResumeBuilder /></ProtectedRoute>} />  
 <Route path="/resume-tailor" element={<ProtectedRoute><ResumeTailor /></ProtectedRoute>} />
 <Route path="/resume-analyzer" element={<ProtectedRoute><ResumeAnalyzer /></ProtectedRoute>} />
+<Route path="/mentor-interviews" element={<ProtectedRoute><MentorInterviews /></ProtectedRoute>} />
+<Route path="/student-interviews" element={<ProtectedRoute><StudentInterviews /></ProtectedRoute>} />
+<Route path="/upload-questions" element={<ProtectedRoute><UploadQuestionBank /></ProtectedRoute>} />
+<Route path="/aptitude-practice" element={<ProtectedRoute><AptitudePractice /></ProtectedRoute>} />
+<Route path="/manage-recruiters" element={<ProtectedRoute><ManageRecruiters /></ProtectedRoute>} />
+<Route path="/applicants-report" element={<ProtectedRoute><ApplicantsReport /></ProtectedRoute>} />
+
 
     </Routes>
     

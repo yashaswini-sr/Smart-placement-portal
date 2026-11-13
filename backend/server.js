@@ -12,6 +12,8 @@ const mentorRoutes = require("./routes/mentorRoutes");
 const resumeBuilderRoutes = require("./routes/resumeBuilderRoutes");
 const recruiterRoutes = require("./routes/recruiterRoutes");
 const applicationRoutes = require("./routes/applicationRoutes");
+const interviewRoutes = require("./routes/interviewRoutes");
+const aptitudeRoutes = require("./routes/aptitudeRoutes");
 
 
 console.log("GEMINI_API_KEY:", process.env.GEMINI_API_KEY ? "✓ Loaded" : "✗ NOT FOUND");
@@ -30,6 +32,8 @@ app.use("/api/mentors", mentorRoutes);
 app.use("/api/resume-builder", resumeBuilderRoutes);
 app.use("/api/recruiters", recruiterRoutes);
 app.use("/api/applications", applicationRoutes);
+app.use("/api/interviews", interviewRoutes);
+app.use("/api/aptitude", aptitudeRoutes);
 
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });
