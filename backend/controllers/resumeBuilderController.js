@@ -132,12 +132,13 @@ exports.saveResumeData = async (req, res) => {
       resume,
     });
 
-  } catch (err) {
-    res.status(500).json({
-      message:
-        err.message || "Failed to save resume data",
-    });
-  }
+} catch (err) {
+  console.error("Save Resume Error:", err.message);
+
+  res.status(500).json({
+    message: err.message || "Failed to save resume data",
+  });
+}
 };
 
 
@@ -621,6 +622,9 @@ ${JSON.stringify(resume.projects || [])}
 // ============================================================
 
 exports.tailorResume = async (req, res) => {
+    console.log("TAILOR FUNCTION CALLED");
+  console.log("Uploaded file:", req.file?.originalname);
+  console.log("Job description:", req.body.jobDescription);
 
   try {
 
@@ -777,12 +781,15 @@ ${jobDescription}
 
   } catch (err) {
 
-    res.status(500).json({
-      message:
-        err.message ||
-        "Failed to tailor resume",
-    });
-  }
+  console.error("Tailor Resume Error:", err.message);
+  console.error("Full Error:", err.response?.data || err);
+
+  res.status(500).json({
+    message:
+      err.message ||
+      "Failed to tailor resume",
+  });
+}
 };
 
 

@@ -1,4 +1,8 @@
 require("dotenv").config();
+console.log("JWT_SECRET:", process.env.JWT_SECRET ? "Loaded" : "Missing");
+console.log("CLOUDINARY_CLOUD_NAME:", process.env.CLOUDINARY_CLOUD_NAME ? "Loaded" : "Missing");
+console.log("CLOUDINARY_API_KEY:", process.env.CLOUDINARY_API_KEY ? "Loaded" : "Missing");
+console.log("CLOUDINARY_API_SECRET:", process.env.CLOUDINARY_API_SECRET ? "Loaded" : "Missing");
 
 const express = require("express");
 const cors = require("cors");

@@ -1,3 +1,6 @@
+const dns = require("dns");
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
+console.log("MongoDB DNS servers:", dns.getServers());
 const mongoose = require("mongoose");
 
 const connectDB = async () => {

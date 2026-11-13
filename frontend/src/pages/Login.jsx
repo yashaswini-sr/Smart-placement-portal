@@ -55,7 +55,7 @@ const Login = () => {
                 </span>
               </div>
               <p className="text-sm font-medium text-slate-700">
-                CMR Institute of Technology
+                Malnad College of Engineering
               </p>
               <h1 className="mt-3 text-2xl font-semibold tracking-tight text-slate-900">
                 Sign in

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import axiosInstance from "../api/axiosInstance";
 
-const DEPARTMENTS = ["CSE", "ISE", "ECE", "EEE", "Mechanical", "Civil", "AI & DS"];
+const DEPARTMENTS = ["CSE", "ISE", "ECE","MCA", "EEE", "Mechanical", "Civil", "AI & DS"];
 
 const inputClass =
   "mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-800 placeholder:text-slate-400 outline-none transition focus:border-blue-800 focus:ring-2 focus:ring-blue-100";

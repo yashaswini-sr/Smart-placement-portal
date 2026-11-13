@@ -8,15 +8,22 @@ const uploadToCloudinary = (buffer, filename) => {
     const stream = cloudinary.uploader.upload_stream(
       {
         resource_type: "raw",
+        type: "upload",
+        access_mode: "public",
         folder: "resumes",
         public_id: filename,
         format: "pdf",
+        overwrite: true,
       },
       (error, result) => {
-        if (error) reject(error);
-        else resolve(result);
+        if (error) {
+          reject(error);
+        } else {
+          resolve(result);
+        }
       }
     );
+
     streamifier.createReadStream(buffer).pipe(stream);
   });
 };
@@ -34,6 +41,11 @@ exports.upsertProfile = async (req, res) => {
         `resume_${userId}_${Date.now()}`
       );
       resumeUrl = uploadResult.secure_url;
+      console.log("Cloudinary upload successful");
+console.log("Public ID:", uploadResult.public_id);
+console.log("Resource type:", uploadResult.resource_type);
+console.log("Delivery type:", uploadResult.type);
+console.log("Resume URL:", uploadResult.secure_url);
     }
 
     let profile = await StudentProfile.findOne({ user: userId });

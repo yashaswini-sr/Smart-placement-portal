@@ -38,8 +38,8 @@ const createCompany = async (req, res) => {
       eligibilityCriteria,
       applicationDeadline,
       postedBy: req.user.id,
-      minCgpa: minCgpa !== undefined ? minCgpa : 0,
-      maxBacklogs: maxBacklogs !== undefined ? maxBacklogs : 999,
+      minCgpa: minCgpa !== undefined ? minCgpa : 6.0,
+      maxBacklogs: maxBacklogs !== undefined ? maxBacklogs : 2,
       allowedDepartments: allowedDepartments || [],
     });
 
